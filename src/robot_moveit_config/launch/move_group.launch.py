@@ -1,5 +1,6 @@
 import os
-from launch.actions import ExecuteProcess, TimerAction
+from launch.actions import TimerAction
+from launch_ros.actions import Node
 from moveit_configs_utils import MoveItConfigsBuilder
 from moveit_configs_utils.launches import generate_move_group_launch
 
@@ -16,6 +17,7 @@ def generate_launch_description():
     script = os.path.expanduser("/home/chandan_gupta/scripts/scene.py")
     ld.add_action(TimerAction(
         period=5.0,  
-        actions=[ExecuteProcess(cmd=["python3", script, "add"], output="screen")],
+        actions=[Node(package="robot_moveit_config", executable="scene.py",
+                  arguments=["add"], output="screen")],
     ))
     return ld
