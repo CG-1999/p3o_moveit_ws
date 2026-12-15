@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Part 2: accept each command once, then publish the matching PoseCommand."""
 import rclpy
 from rclpy.node import Node
 from robot_interfaces.msg import PoseCommand

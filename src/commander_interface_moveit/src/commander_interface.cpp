@@ -96,7 +96,7 @@ public:
     bool openGripper()  { return moveGripper("gripper_open"); }
     bool closeGripper() { return moveGripper("gripper_closed"); }
 
-    // Come in diagonally from above (30 degrees), then lift a little
+    
     bool pick(double x, double y, double z, double roll, double pitch, double yaw)
     {
         RCLCPP_INFO(node_->get_logger(), "Pick at (%.3f, %.3f, %.3f)", x, y, z);
@@ -259,8 +259,8 @@ private:
     }
 
     const double approach_distance_ = 0.087; // metres back along x
-    const double approach_rise_ = 0.025;      // metres up, gives a 30 degree approach
-    const double pick_lift_ = 0.03;          // metres
+    const double approach_rise_ = 0.025;      // metres up, 30 degree approach
+    const double pick_lift_ = 0.03;          // in metres
     const double place_lift_ = 0.02;
     const std::vector<std::string> touch_links_ = {
         "hand_link",

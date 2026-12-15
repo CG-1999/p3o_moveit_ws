@@ -7,7 +7,7 @@ import sys
 import rclpy
 import serial
 from rclpy.node import Node
-from std_msgs.msg import String
+from robot_interfaces.srv import VoiceCommand
 from vosk import KaldiRecognizer, Model
 
 # Audio / serial settings
@@ -22,7 +22,7 @@ SILENCE_CHUNKS_TO_END = 25  # ~0.5s of quiet at 20 ms/chunk
 PRE_ROLL_CHUNKS = 8         # ~0.16s before speech starts
 MIN_SPEECH_CHUNKS = 6       # Ignore brief clicks/taps shorter than ~120 ms
 
-# Keep these the same as the keys of COMMANDS in command_dispatcher_node.py
+
 PHRASES = ["object", "pick the object", "place the object", "go to destination"]
 
 
@@ -52,20 +52,44 @@ class VoiceRecognizerNode(Node):
         self.port = self.declare_parameter("port", "COM5").value
         model_path = self.declare_parameter(
             "model_path", "vosk-model-small-en-us-0.15").value
-        self.pub = self.create_publisher(String, "voice_command", 10)
+        self.pub = self.create_client(VoiceCommand, "voice_command")
 
         grammar = json.dumps(PHRASES + ["[unk]"])
         self.rec = KaldiRecognizer(Model(model_path), SAMPLE_RATE, grammar)
+
+    def send_command(self, command):
+
+        if not self.client.wait_for_service(timeout_sec=2.0):
+            self.get_logger().warning("Voice command service unavailable")
+            return
+
+        request = VoiceCommand.Request()
+
+        request.command = command
+        self.get_logger().info(f"Sending request: {command}")
+        future = self.client.call_async(request)
+        rclpy.spin_until_future_complete(self, future)
+
+        if future.result() is not None:
+            response = future.result()
+            if response.accepted:
+                self.get_logger().info(f"Command accepted: {response.message}")
+            else:
+                self.get_logger().warning(f"Command rejected: {response.message}")
+        else:
+            self.get_logger().error(f"Service call failed: {future.exception()}")
+
 
     def recognise(self, audio: bytes):
         self.rec.Reset()
         self.rec.AcceptWaveform(audio)
         heard = json.loads(self.rec.FinalResult()).get("text", "").strip().lower()
-
         command = match_command(heard)
+
         if command:
-            self.pub.publish(String(data=command))
             self.get_logger().info(f"Detected command: '{command}'")
+            self.send_command(command)
+
         elif heard:
             self.get_logger().info(f"Ignored: '{heard}'")
 
