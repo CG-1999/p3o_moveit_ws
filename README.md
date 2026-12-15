@@ -367,7 +367,8 @@ The documented world layout places the wall near `x = 0.7 m`, with the boxes app
 
 ## 13. Credits and licensing
 
--   The Kinova Jaco2 robot and gripper models include assets originating from [Kinova's `kinova-ros` repository](https://github.com/Kinovarobotics/kinova-ros). Those assets remain subject to their original license and copyright notices.
+-   The Kinova Jaco2 robot and gripper models include assets originating from [Kinova's 
+`kinova-ros` repository](https://github.com/Kinovarobotics/kinova-ros). Those assets remain subject to their original license and copyright notices.
 -   This project's original code is released under the **MIT License**. See the [`LICENSE`](LICENSE) file.
 -   Third-party packages, models, meshes, and other assets retain their respective licenses. Check their original repositories and license files before redistributing them.
 
