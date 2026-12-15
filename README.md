@@ -201,7 +201,7 @@ Send one command at a time. Wait for the robot to finish moving before sending t
 
   `place the object`                  Carries the cube around the wall,
                                       lowers it, and releases it
-  -----------------------------------------------------------------------
+  
 
 For example:
 
