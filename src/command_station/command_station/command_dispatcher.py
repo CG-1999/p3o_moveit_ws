@@ -13,7 +13,6 @@ ACTION_TOPICS = {
     "approach": "pose_command",
 }
 
-# Side grasp: back away along -x, not upwards
 APPROACH_OFFSET_X = -0.087
 APPROACH_OFFSET_Z = 0.025
 

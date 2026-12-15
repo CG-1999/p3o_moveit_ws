@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Part 1: read microphone audio from serial, recognise it, publish the phrase."""
 import json
 import math
 import struct
@@ -24,12 +23,7 @@ PRE_ROLL_CHUNKS = 8         # ~0.16s before speech starts
 MIN_SPEECH_CHUNKS = 6       # Ignore brief clicks/taps shorter than ~120 ms
 
 # Keep these the same as the keys of COMMANDS in command_dispatcher_node.py
-PHRASES = [
-    "object",
-    "pick the object",
-    "place the object",
-    "go to destination",
-]
+PHRASES = ["object", "pick the object", "place the object", "go to destination"]
 
 
 def rms_energy(pcm_bytes: bytes) -> float:
