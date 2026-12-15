@@ -122,7 +122,6 @@ class VoiceRecognizerNode(Node):
                         speaking = True
                         silence_chunks = 0
                         speech_chunks = 1
-                        # pre_roll already ends with the current chunk
                         utterance = bytearray(b"".join(pre_roll))
                 else:
                     utterance.extend(data)
