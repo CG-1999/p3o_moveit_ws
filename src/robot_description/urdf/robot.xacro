@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="base_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/base.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/base.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.46784" com="0 0.0008706 0.08045"
+            ixx="0.001111" ixy="0" ixz="0"
+            iyy="0.001112" iyz="-8.124e-06" izz="0.0004068"/>
+    </link>
+
+    <link name="shoulder_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/shoulder.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_big.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/shoulder.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.7477" com="-1.923e-07 -0.01073 -0.06673"
+            ixx="0.001905" ixy="0" ixz="0"
+            iyy="0.001963" iyz="-0.0002642" izz="0.0005478"/>
+    </link>
+
+    <link name="arm_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/arm.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_big.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/arm.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.99" com="-2.353e-07 -0.205 -0.02227"
+            ixx="0.02214" ixy="1.438e-07" ixz="0"
+            iyy="0.0004568" iyz="0" izz="0.02239"/>
+    </link>
+
+    <link name="elbow_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/forearm.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_big.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/forearm.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.6763" com="-7.963e-07 0.08458 -0.01784"
+            ixx="0.004256" ixy="0" ixz="0"
+            iyy="0.0003166" iyz="-0.0001736" izz="0.00436"/>
+    </link>
+
+    <link name="forearm_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/wrist_spherical_1.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_small.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/wrist_spherical_1.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.463" com="-5.077e-06 0.0126 -0.06158"
+            ixx="0.0008798" ixy="0" ixz="0"
+            iyy="0.0008517" iyz="0.0001697" izz="0.0002411"/>
+    </link>
+
+    <link name="wrist_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/wrist_spherical_2.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_small.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/wrist_spherical_2.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.463" com="-5.077e-06 0.04205 -0.01248"
+            ixx="0.0008798" ixy="0" ixz="0"
+            iyy="0.0002411" iyz="-0.0001697" izz="0.0008517"/>
+    </link>
+
+    <link name="hand_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/hand_2finger.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/ring_small.dae"/></geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/hand_2finger.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.78" com="-0.001547 7.025e-07 -0.06075"
+            ixx="0.001264" ixy="0" ixz="-2.239e-05"
+            iyy="0.0009784" iyz="0" izz="0.0006126"/>
+    </link>
+
+    <link name="tool_link"/>
+
+    <joint name="joint1" type="continuous">
+        <parent link="base_link"/>
+        <child link="shoulder_link"/>
+        <origin xyz="0 0 0.15675" rpy="0 ${pi} 0"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="40" velocity="${36*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <joint name="joint2" type="revolute">
+        <parent link="shoulder_link"/>
+        <child link="arm_link"/>
+        <origin xyz="0 0.0016 -0.11875" rpy="${-pi/2} 0 ${pi}"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="${47*pi/180}" upper="${313*pi/180}" effort="80" velocity="${36*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <joint name="joint3" type="revolute">
+        <parent link="arm_link"/>
+        <child link="elbow_link"/>
+        <origin xyz="0 -0.41 0" rpy="0 ${pi} 0"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="${19*pi/180}" upper="${341*pi/180}" effort="40" velocity="${36*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <joint name="joint4" type="continuous">
+        <parent link="elbow_link"/>
+        <child link="forearm_link"/>
+        <origin xyz="0 0.2073 -0.0114" rpy="${-pi/2} 0 ${pi}"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="20" velocity="${48*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <joint name="joint5" type="revolute">
+        <parent link="forearm_link"/>
+        <child link="wrist_link"/>
+        <origin xyz="0 0 -0.10375" rpy="${pi/2} 0 ${pi}"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="${30*pi/180}" upper="${330*pi/180}" effort="20" velocity="${48*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+    <joint name="joint6" type="continuous">
+        <parent link="wrist_link"/>
+        <child link="hand_link"/>
+        <origin xyz="0 0.10375 0" rpy="${-pi/2} 0 ${pi}"/>
+        <axis xyz="0 0 1"/>
+        <limit effort="20" velocity="${48*pi/180}"/>
+        <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+
+    <joint name="hand_tool_joint" type="fixed">
+        <parent link="hand_link"/>
+        <child link="tool_link"/>
+        <origin xyz="0 0 -0.16" rpy="${pi} 0 ${pi/2}"/>
+    </joint>
+</robot>

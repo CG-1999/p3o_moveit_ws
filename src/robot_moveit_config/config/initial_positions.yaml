@@ -1,0 +1,10 @@
+# Default initial positions for c3po's ros2_control fake system
+
+initial_positions:
+  gripper_left_finger_joint: 0.0
+  joint1: 0.0
+  joint2: 3.14159
+  joint3: 3.14159
+  joint4: 0.0
+  joint5: 3.14159
+  joint6: 0.0

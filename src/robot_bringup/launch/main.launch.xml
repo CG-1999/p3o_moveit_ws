@@ -1,0 +1,17 @@
+<launch>
+    <let name="commander_pkg" value="commander_interface_moveit"/>
+    <let name="voice_pkg" value="command_station"/>
+
+    <!-- Gazebo, controllers, MoveIt, RViz -->
+    <include file="$(find-pkg-share robot_bringup)/launch/p3o_gazebo.launch.xml"/>
+
+    <!-- wait for the above to start -->
+    <timer period="10.0">
+        <node pkg="$(var commander_pkg)" exec="commander" output="screen">
+            <param name="robot_description_kinematics.arm.kinematics_solver"
+                   value="kdl_kinematics_plugin/KDLKinematicsPlugin"/>
+        </node>
+
+        <node pkg="$(var voice_pkg)" exec="command_dispatcher" output="screen"/>
+    </timer>
+</launch>

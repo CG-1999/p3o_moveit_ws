@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="gripper_left_finger_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/finger_proximal.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/finger_proximal.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.01" com="0.02041 -0.008178 -3.623e-07"
+            ixx="7.951e-07" ixy="0" ixz="0"
+            iyy="2.707e-06" iyz="0" izz="2.7e-06"/>
+    </link>
+
+    <link name="gripper_left_finger_tip_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/finger_distal.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/finger_distal.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.01" com="0.01342 -0.004752 0"
+            ixx="5.126e-07" ixy="0" ixz="0"
+            iyy="2.073e-06" iyz="0" izz="1.943e-06"/>
+    </link>
+
+    <joint name="gripper_left_finger_joint" type="revolute">
+        <parent link="hand_link"/>
+        <child link="gripper_left_finger_link"/>
+        <origin xyz="-0.0025 0.03095 -0.11482" rpy="${-pi/2} 0.649262 ${pi/2}"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-0.001" upper="1.3" effort="2.0" velocity="1.0"/>
+        <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+
+    <joint name="gripper_left_finger_tip_joint" type="fixed">
+        <parent link="gripper_left_finger_link"/>
+        <child link="gripper_left_finger_tip_link"/>
+        <origin xyz="0.044 -0.003 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="gripper_right_finger_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/finger_proximal.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/finger_proximal.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.01" com="0.02041 -0.008178 -3.623e-07"
+            ixx="7.951e-07" ixy="0" ixz="0"
+            iyy="2.707e-06" iyz="0" izz="2.7e-06"/>
+    </link>
+
+    <link name="gripper_right_finger_tip_link">
+        <visual>
+            <geometry><mesh filename="${mesh_dir}/finger_distal.dae"/></geometry>
+            <material name="carbon_fiber"/>
+        </visual>
+        <collision>
+            <geometry><mesh filename="${mesh_dir}/finger_distal.STL"/></geometry>
+        </collision>
+        <xacro:mesh_inertia m="0.01" com="0.01342 -0.004752 0"
+            ixx="5.126e-07" ixy="0" ixz="0"
+            iyy="2.073e-06" iyz="0" izz="1.943e-06"/>
+    </link>
+
+    <joint name="gripper_right_finger_joint" type="revolute">
+        <parent link="hand_link"/>
+        <child link="gripper_right_finger_link"/>
+        <origin xyz="-0.0025 -0.03095 -0.11482" rpy="${-pi/2} 0.649262 ${-pi/2}"/>
+        <axis xyz="0 0 1"/>
+        <mimic joint="gripper_left_finger_joint" multiplier="1.0"/>
+        <limit lower="-0.001" upper="1.3" effort="2.0" velocity="1.0"/>
+        <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+
+    <joint name="gripper_right_finger_tip_joint" type="fixed">
+        <parent link="gripper_right_finger_link"/>
+        <child link="gripper_right_finger_tip_link"/>
+        <origin xyz="0.044 -0.003 0" rpy="0 0 0"/>
+    </joint>
+
+</robot>
