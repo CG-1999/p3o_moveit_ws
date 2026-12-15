@@ -13,5 +13,5 @@ source install/setup.bash
 
 ## Run
 ```bash
-ros2 launch robot_bringup p3o_bringup.launch.xml
+ros2 launch robot_bringup main.launch.xml
 ```
